@@ -60,7 +60,7 @@ The correct binary is selected at runtime from `vendor/` and executed as a child
 Other platforms (for example FreeBSD or 32-bit ARM) are not bundled. Install from source instead:
 
 ```bash
-git clone <repository> && cd agentsmith
+git clone https://github.com/0x404Arch/AgentSmith.git && cd agentsmith
 go build -o ./bin/as ./cmd/as
 ```
 
