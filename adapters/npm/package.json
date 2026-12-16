@@ -1,6 +1,6 @@
 {
   "name": "@agentsmith-dev/cli",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Agent-first developer toolkit: lint, optimize, compress, scan and evaluate prompts from the command line.",
   "license": "MIT",
   "bin": {
