@@ -24,12 +24,14 @@ Requires Node.js 16.14 or newer.
 ## Usage
 
 ```bash
-agentsmith prompt-linter lint prompt.md --format json
-agentsmith prompt-linter compress prompt.md --format json
-agentsmith prompt-linter scan . --format json
-agentsmith prompt-linter evaluate prompt.md --cases cases.json --format json
-agentsmith prompt-linter optimize prompt.md --model gpt-4o-mini --api-key-env OPENAI_API_KEY
+as prompt-linter lint prompt.md --format json
+as prompt-linter compress prompt.md --format json
+as prompt-linter scan . --format json
+as prompt-linter evaluate prompt.md --cases cases.json --format json
+as prompt-linter optimize prompt.md --model gpt-4o-mini --api-key-env OPENAI_API_KEY
 ```
+
+> `agentsmith` is an alias for `as`. Can use both.
 
 All commands accept `--stdin`. Result payloads go to stdout as a versioned JSON envelope (`schema_version`), operational errors go to stderr.
 
