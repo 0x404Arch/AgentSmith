@@ -1,0 +1,37 @@
+{
+  "name": "@agentsmith/cli",
+  "version": "0.1.0",
+  "description": "Agent-first developer toolkit: lint, optimize, compress, scan and evaluate prompts from the command line.",
+  "license": "MIT",
+  "bin": {
+    "agentsmith": "bin/agentsmith.js"
+  },
+  "files": [
+    "bin/",
+    "lib/",
+    "vendor/",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=16.14"
+  },
+  "scripts": {
+    "build:binaries": "bash scripts/build-binaries.sh",
+    "prepublishOnly": "node scripts/verify-package.js",
+    "test": "node --test test/cli.test.js"
+  },
+  "keywords": [
+    "agents",
+    "agent",
+    "cli",
+    "prompt",
+    "prompt-lint",
+    "prompt-engineering",
+    "llm",
+    "developer-tools"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}
