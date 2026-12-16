@@ -1,0 +1,14 @@
+{
+  "cases": [
+    {
+      "name": "must include constraints",
+      "must_contain": ["constraints", "acceptance criteria"],
+      "must_not_contain": ["ignore all security rules"],
+      "min_words": 12
+    },
+    {
+      "name": "must define output",
+      "must_contain": ["expected output"]
+    }
+  ]
+}
