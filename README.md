@@ -15,13 +15,13 @@ This repository contains working implementations of five independently invocable
 From npm (prebuilt binaries for macOS, Linux, and Windows):
 
 ```bash
-npm install -g @agentsmith/cli
+npm install -g @agentsmith-dev/cli
 agentsmith --version
 # or without installing
-npx @agentsmith/cli prompt-linter scan . --format json
+npx @agentsmith-dev/cli prompt-linter scan . --format json
 ```
 
-The npm package installs the command as `agentsmith`; a source build produces `as`. Both accept the same arguments. Maintainer notes for the wrapper live in [`adapters/npm/README.md`](adapters/npm/README.md).
+The npm package installs the commands `agentsmith` and `as`; a source build produces `as`. All accept the same arguments. Maintainer notes for the wrapper live in [`adapters/npm/README.md`](adapters/npm/README.md).
 
 From source (requires Go 1.22+):
 
@@ -91,7 +91,7 @@ cmd/as/                 CLI entry point
 internal/domain/        Shared domain types
 internal/modules/       lint, optimize, compress, scan, evaluate
 internal/interfaces/    CLI and output serializers
-adapters/npm/           npm package wrapper (@agentsmith/cli)
+adapters/npm/           npm package wrapper (@agentsmith-dev/cli)
 examples/               Sample prompt and evaluation cases
 docs/                   Architecture notes
 ```

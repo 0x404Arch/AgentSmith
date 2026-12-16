@@ -109,7 +109,7 @@ function findBinary(options = {}) {
   throw new BinaryNotFoundError(
     `AgentSmith binary is missing (expected ${path.join(root, 'vendor', name)}).\n` +
       'This usually means the package was installed without its binaries, for example from a git checkout.\n' +
-      'Reinstall with "npm rebuild @agentsmith/cli", or build from source: go build -o ./bin/as ./cmd/as',
+      'Reinstall with "npm rebuild @agentsmith-dev/cli", or build from source: go build -o ./bin/as ./cmd/as',
     details
   );
 }

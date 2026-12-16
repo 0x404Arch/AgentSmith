@@ -1,6 +1,6 @@
 /* ============================================================
    AgentSmith — WebGL stage
-   A single-pass SDF raymarcher: Agent Smith pointing at the
+   A single-pass SDF raymarcher: AgentSmith pointing at the
    terminal, EVE floating above it. Transparent background so
    the warm paper shows through.
    ============================================================ */

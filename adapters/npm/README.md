@@ -1,4 +1,4 @@
-# @agentsmith/cli
+# @agentsmith-dev/cli
 
 Agent-first developer toolkit. **Tools execute. Agents orchestrate.**
 
@@ -8,14 +8,14 @@ This npm package wraps the AgentSmith Go CLI and ships prebuilt binaries for mac
 
 ```bash
 # one-off
-npx @agentsmith/cli --help
+npx @agentsmith-dev/cli --help
 
 # global
-npm install -g @agentsmith/cli
+npm install -g @agentsmith-dev/cli
 agentsmith --version
 
 # as a project dev dependency
-npm install --save-dev @agentsmith/cli
+npm install --save-dev @agentsmith-dev/cli
 npx agentsmith prompt-linter lint prompt.md --format json
 ```
 
@@ -71,7 +71,7 @@ go build -o ./bin/as ./cmd/as
 
 ## Troubleshooting
 
-**"AgentSmith binary is missing"** — the package was installed without its `vendor/` directory, typically from a git checkout. Run `npm rebuild @agentsmith/cli`, or point `AGENTSMITH_BINARY_PATH` at a binary you built.
+**"AgentSmith binary is missing"** — the package was installed without its `vendor/` directory, typically from a git checkout. Run `npm rebuild @agentsmith-dev/cli`, or point `AGENTSMITH_BINARY_PATH` at a binary you built.
 
 **"does not ship a binary for …"** — your OS/architecture is not among the prebuilt targets. Build from source.
 
@@ -98,6 +98,6 @@ npm publish              # prepublishOnly runs scripts/verify-package.js
 
 Before the first publish:
 
-1. Create/own the `@agentsmith` scope on npm (`npm login`, then `npm org create agentsmith` or publish as a user scope).
+1. Create/own the `@agentsmith-dev` scope on npm (`npm login`, then `npm org create agentsmith-dev` or publish as a user scope).
 2. Keep `package.json` `version` in sync with the project version; the Go build embeds it via `-ldflags` for `agentsmith --version`.
 3. Optional: add `repository`, `homepage`, and `bugs` fields to `package.json` for the npm listing.
