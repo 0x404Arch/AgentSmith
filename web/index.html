@@ -1,326 +1,438 @@
 <!doctype html>
 <html lang="en" class="no-js">
+
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>AgentSmith — Tools execute. Agents orchestrate.</title>
-<meta name="description" content="AgentSmith is an agent-first developer toolkit: lint, optimize, compress, scan and evaluate prompts from one binary. Deterministic where it counts, JSON where agents need it." />
-<meta name="theme-color" content="#f4efe4" />
-<meta name="color-scheme" content="light" />
-<meta property="og:title" content="AgentSmith — Tools execute. Agents orchestrate." />
-<meta property="og:description" content="An agent-first developer toolkit: lint, optimize, compress, scan and evaluate prompts from one binary. Deterministic where it counts, JSON where agents need it." />
-<meta property="og:type" content="website" />
-<link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="./styles.css" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>AgentSmith — Tools execute. Agents orchestrate.</title>
+    <meta name="description"
+        content="AgentSmith is an agent-first developer toolkit: lint, optimize, compress, scan and evaluate prompts from one binary. Deterministic where it counts, JSON where agents need it." />
+    <meta name="theme-color" content="#f4efe4" />
+    <meta name="color-scheme" content="light" />
+    <meta property="og:title" content="AgentSmith — Tools execute. Agents orchestrate." />
+    <meta property="og:description"
+        content="An agent-first developer toolkit: lint, optimize, compress, scan and evaluate prompts from one binary. Deterministic where it counts, JSON where agents need it." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
 </head>
+
 <body>
 
-<a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#main">Skip to content</a>
 
-<!-- ══════════════ NAV ══════════════ -->
-<header class="nav" id="nav">
-  <div class="nav-inner wrap">
-    <a class="brand" href="#top" aria-label="AgentSmith, home">
-      <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 32 32" fill="none">
-          <rect x="1" y="1" width="30" height="30" rx="9.5" fill="currentColor"/>
-          <rect x="7.4" y="13.2" width="6.8" height="5.2" rx="2.6" fill="#8DF3FF" transform="rotate(-9 10.8 15.8)"/>
-          <rect x="17.8" y="13.2" width="6.8" height="5.2" rx="2.6" fill="#8DF3FF" transform="rotate(9 21.2 15.8)"/>
-        </svg>
-      </span>
-      <span class="brand-word">Agent<em>Smith</em></span>
-    </a>
+    <!-- ══════════════ NAV ══════════════ -->
+    <header class="nav" id="nav">
+        <div class="nav-inner wrap">
+            <a class="brand" href="#top" aria-label="AgentSmith, home">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 32 32" fill="none">
+                        <rect x="1" y="1" width="30" height="30" rx="9.5" fill="currentColor" />
+                        <rect x="7.4" y="13.2" width="6.8" height="5.2" rx="2.6" fill="#8DF3FF"
+                            transform="rotate(-9 10.8 15.8)" />
+                        <rect x="17.8" y="13.2" width="6.8" height="5.2" rx="2.6" fill="#8DF3FF"
+                            transform="rotate(9 21.2 15.8)" />
+                    </svg>
+                </span>
+                <span class="brand-word">Agent<em>Smith</em></span>
+            </a>
 
-    <nav class="nav-links" aria-label="Sections">
-      <a href="#features">Features</a>
-      <a href="#workflow">Workflow</a>
-      <a href="#cli">CLI</a>
-      <a href="#docs">Docs</a>
-    </nav>
+            <nav class="nav-links" aria-label="Sections">
+                <a href="#features">Features</a>
+                <a href="#workflow">Workflow</a>
+                <a href="#cli">CLI</a>
+                <a href="#docs">Docs</a>
+            </nav>
 
-    <div class="nav-actions">
-      <button class="install-pill" type="button" data-copy="npm i -g @agentsmith-dev/cli" aria-label="Copy install command: npm i -g @agentsmith-dev/cli">
-        <span class="install-pill-text">npm i -g @agentsmith-dev/cli</span>
-        <span class="install-pill-ico" aria-hidden="true">
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="5.5" width="8" height="8" rx="2"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg>
-        </span>
-      </button>
-      <a class="btn btn--ghost btn--sm nav-cta" href="#docs">Get started</a>
-      <button class="nav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
-        <span></span><span></span>
-      </button>
-    </div>
-  </div>
-  <div class="nav-progress" aria-hidden="true"><span id="nav-progress-bar"></span></div>
-</header>
-
-<!-- ══════════════ MOBILE MENU ══════════════ -->
-<div class="menu" id="menu" aria-hidden="true">
-  <div class="menu-inner wrap">
-    <nav class="menu-links" aria-label="Mobile sections">
-      <a href="#features"><span>01</span>Features</a>
-      <a href="#workflow"><span>02</span>Workflow</a>
-      <a href="#cli"><span>03</span>CLI</a>
-      <a href="#docs"><span>04</span>Docs</a>
-    </nav>
-    <div class="menu-foot">
-      <button class="install-pill install-pill--wide" type="button" data-copy="npm i -g @agentsmith-dev/cli">
-        <span class="install-pill-text">npm i -g @agentsmith-dev/cli</span>
-        <span class="install-pill-ico" aria-hidden="true">
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="5.5" width="8" height="8" rx="2"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg>
-        </span>
-      </button>
-      <p class="mono">MIT licensed · Go + npm · built for agents</p>
-    </div>
-  </div>
-</div>
-
-<main id="main">
-
-<!-- ══════════════ HERO ══════════════ -->
-<section class="hero" id="top">
-  <div class="wrap">
-    <div class="hero-grid">
-      <div class="hero-copy">
-        <p class="eyebrow" data-hero="1"><span class="pulse-dot" aria-hidden="true"></span> Agent-first developer toolkit <span class="eyebrow-sep">/</span> v0.1.0</p>
-        <h1 class="hero-title">
-          <span class="line" data-hero="2"><span>Tools execute.</span></span>
-          <span class="line" data-hero="3"><span class="serif">Agents</span> <span>orchestrate.</span></span>
-        </h1>
-        <p class="lede" data-hero="4">One binary, five capabilities — <strong>lint</strong>, <strong>optimize</strong>, <strong>compress</strong>, <strong>scan</strong>, <strong>evaluate</strong>. Deterministic where it matters. JSON where agents need it.</p>
-        <div class="hero-actions" data-hero="5">
-          <a class="btn btn--ink" href="#cli">Run the toolkit <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
-          <a class="btn btn--line" href="#features">See capabilities</a>
+            <div class="nav-actions">
+                <button class="install-pill" type="button" data-copy="npm i -g @agentsmith-dev/cli"
+                    aria-label="Copy install command: npm i -g @agentsmith-dev/cli">
+                    <span class="install-pill-text">npm i -g @agentsmith-dev/cli</span>
+                    <span class="install-pill-ico" aria-hidden="true">
+                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="5.5" y="5.5" width="8" height="8" rx="2" />
+                            <path
+                                d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5" />
+                        </svg>
+                    </span>
+                </button>
+                <a class="btn btn--ghost btn--sm nav-cta" href="#docs">Get started</a>
+                <button class="nav-burger" type="button" aria-label="Open menu" aria-expanded="false"
+                    aria-controls="menu">
+                    <span></span><span></span>
+                </button>
+            </div>
         </div>
-        <p class="micro" data-hero="6">Local by default — only <code>optimize</code> talks to a provider.</p>
-      </div>
-
-      <div class="terminal" id="terminal" data-hero="7">
-        <div class="terminal-bar">
-          <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="terminal-title">eve@agentsmith — zsh</span>
-          <span class="terminal-live"><span class="live-dot" aria-hidden="true"></span> connected</span>
-        </div>
-        <div class="terminal-body">
-          <div class="term-cmd">
-            <span class="prompt" aria-hidden="true">❯</span>
-            <code class="typed" id="typed" data-command="npm i -g @agentsmith-dev/cli">npm i -g @agentsmith-dev/cli</code>
-            <button class="copy-btn" type="button" data-copy="npm i -g @agentsmith-dev/cli" aria-label="Copy install command">
-              <svg class="ico-copy" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="2"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg>
-              <svg class="ico-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>
-              <span class="copy-label">Copy</span>
-            </button>
-          </div>
-
-          <div class="term-log" aria-hidden="true">
-            <p class="term-line" data-delay="0"><span class="ok">✓</span> added <b>1 package</b> in 1.4s</p>
-            <p class="term-line term-cmdline" data-delay="1"><span class="prompt">❯</span> as prompt-linter scan .</p>
-            <p class="term-line term-out" data-delay="2"><span class="dim">files</span> 214 <span class="sep">·</span> <span class="dim">langs</span> go, typescript, yaml</p>
-            <p class="term-line term-cmdline" data-delay="3"><span class="prompt">❯</span> as prompt-linter lint prompt.md</p>
-            <p class="term-line term-out" data-delay="4"><span class="ok">✓</span> 0 errors <span class="sep">·</span> 2 warnings <span class="sep">·</span> 1 info</p>
-            <p class="term-line term-cmdline" data-delay="5"><span class="prompt">❯</span> as prompt-linter compress prompt.md</p>
-            <p class="term-line term-out" data-delay="6"><span class="ok">✓</span> 1,284 <span class="sep">→</span> 886 tokens <span class="sep">·</span> −31%</p>
-            <p class="term-line term-done" data-delay="7"><span class="prompt">❯</span> <span class="cursor" aria-hidden="true"></span></p>
-          </div>
-          <p class="sr-only">Terminal demo: installs the CLI, scans the repository, and lints a prompt with zero errors.</p>
-
-          <div class="term-status">
-            <span class="live-dot" aria-hidden="true"></span>
-            <span class="term-status-text">toolkit ready</span>
-            <span class="term-status-meta">exit 0</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <ul class="stats" data-hero="8">
-      <li><span class="stat-num">05</span><span class="stat-label">capabilities</span></li>
-      <li><span class="stat-num">03</span><span class="stat-label">os targets</span></li>
-      <li><span class="stat-num">04</span><span class="stat-label">deterministic tools</span></li>
-      <li><span class="stat-num">00</span><span class="stat-label">telemetry</span></li>
-    </ul>
-  </div>
-</section>
-
-<!-- ══════════════ MARQUEE ══════════════ -->
-<div class="marquee" aria-hidden="true">
-  <div class="marquee-track">
-    <span>lint</span><i>✳</i><span>optimize</span><i>✳</i><span>compress</span><i>✳</i><span>scan</span><i>✳</i><span>evaluate</span><i>✳</i><span>lint</span><i>✳</i><span>optimize</span><i>✳</i><span>compress</span><i>✳</i><span>scan</span><i>✳</i><span>evaluate</span><i>✳</i>
-  </div>
-</div>
-
-<!-- ══════════════ FEATURES ══════════════ -->
-<section class="features" id="features">
-  <div class="wrap">
-    <header class="sec-head">
-      <p class="eyebrow"><span class="eyebrow-num">02</span> Capabilities</p>
-      <h2>Five verbs. <em>One</em> agent.</h2>
-      <p class="sec-lede">Each capability is independently invocable, scriptable and JSON-first. Compose them into a pipeline, or hand the keys to an agent and let it drive.</p>
+        <div class="nav-progress" aria-hidden="true"><span id="nav-progress-bar"></span></div>
     </header>
 
-    <div class="bento">
-      <article class="card card--lint" data-card>
-        <div class="card-head">
-          <span class="card-num">01</span>
-          <span class="card-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h8l4.5 4.5v12.5H6z"/><path d="M14 3.5V8h4.5"/><path d="M9 12.5h5M9 16h3"/></svg>
-          </span>
+    <!-- ══════════════ MOBILE MENU ══════════════ -->
+    <div class="menu" id="menu" aria-hidden="true">
+        <div class="menu-inner wrap">
+            <nav class="menu-links" aria-label="Mobile sections">
+                <a href="#features"><span>01</span>Features</a>
+                <a href="#workflow"><span>02</span>Workflow</a>
+                <a href="#cli"><span>03</span>CLI</a>
+                <a href="#docs"><span>04</span>Docs</a>
+            </nav>
+            <div class="menu-foot">
+                <button class="install-pill install-pill--wide" type="button" data-copy="npm i -g @agentsmith-dev/cli">
+                    <span class="install-pill-text">npm i -g @agentsmith-dev/cli</span>
+                    <span class="install-pill-ico" aria-hidden="true">
+                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="5.5" y="5.5" width="8" height="8" rx="2" />
+                            <path
+                                d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5" />
+                        </svg>
+                    </span>
+                </button>
+                <p class="mono">MIT licensed · Go + npm · built for agents</p>
+            </div>
         </div>
-        <h3>Lint</h3>
-        <p class="card-copy">Ambiguity, missing constraints, conflicting instructions — flagged with stable codes, not vibes. Same bytes in, same findings out.</p>
-        <div class="viz viz--list" aria-hidden="true">
-          <div class="viz-row"><span class="chip chip--err">ERR</span><span class="viz-code">P001</span><span>conflicting constraints</span></div>
-          <div class="viz-row"><span class="chip chip--warn">WARN</span><span class="viz-code">P014</span><span>ambiguous scope</span></div>
-          <div class="viz-row"><span class="chip chip--info">INFO</span><span class="viz-code">P022</span><span>missing output format</span></div>
-        </div>
-        <code class="card-cmd">agentsmith prompt-linter lint prompt.md</code>
-      </article>
+    </div>
 
-      <article class="card card--opt" data-card>
-        <div class="card-head">
-          <span class="card-num">02</span>
-          <span class="card-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l1.8 4.9 4.9 1.8-4.9 1.8L12 16.9l-1.8-4.9L5.3 10.2l4.9-1.8z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>
-          </span>
-        </div>
-        <h3>Optimize</h3>
-        <p class="card-copy">Point it at any OpenAI-compatible endpoint. Endpoint, model and key env are flags — no lock-in, no hidden defaults.</p>
-        <div class="viz viz--diff" aria-hidden="true">
-          <div class="viz-diff-row"><span class="viz-tag">before</span><span class="viz-bar viz-bar--a"><i style="--w:100%"></i></span><span class="viz-num">412</span></div>
-          <div class="viz-diff-row"><span class="viz-tag">after</span><span class="viz-bar viz-bar--b"><i style="--w:62%"></i></span><span class="viz-num">256</span></div>
-          <div class="viz-foot"><span>tokens</span><span class="viz-delta">−38%</span></div>
-        </div>
-        <code class="card-cmd">… optimize prompt.md --model gpt-4o-mini</code>
-      </article>
+    <main id="main">
 
-      <article class="card card--compress" data-card>
-        <div class="card-head">
-          <span class="card-num">03</span>
-          <span class="card-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V5.5h4M20 9V5.5h-4M4 15v3.5h4M20 15v3.5h-4"/><path d="M8 12h8"/></svg>
-          </span>
-        </div>
-        <h3>Compress</h3>
-        <p class="card-copy">Conservative whitespace and redundancy compression, with token estimates. Honest about what it does and doesn’t claim.</p>
-        <div class="viz viz--meter" aria-hidden="true">
-          <div class="viz-meter"><span></span></div>
-          <div class="viz-foot"><span>semantic equivalence not claimed</span><span class="viz-delta">−31%</span></div>
-        </div>
-        <code class="card-cmd">agentsmith prompt-linter compress prompt.md</code>
-      </article>
+        <!-- ══════════════ HERO ══════════════ -->
+        <section class="hero" id="top">
+            <div class="wrap">
+                <div class="hero-grid">
+                    <div class="hero-copy">
+                        <p class="eyebrow" data-hero="1"><span class="pulse-dot" aria-hidden="true"></span> Agent-first
+                            developer toolkit <span class="eyebrow-sep">/</span> v0.1.0</p>
+                        <h1 class="hero-title">
+                            <span class="line" data-hero="2"><span>Tools execute.</span></span>
+                            <span class="line" data-hero="3"><span class="serif">Agents</span>
+                                <span>orchestrate.</span></span>
+                        </h1>
+                        <p class="lede" data-hero="4">One binary, five capabilities — <strong>lint</strong>,
+                            <strong>optimize</strong>, <strong>compress</strong>, <strong>scan</strong>,
+                            <strong>evaluate</strong>. Deterministic where it matters. JSON where agents need it.</p>
+                        <div class="hero-actions" data-hero="5">
+                            <a class="btn btn--ink" href="#cli">Run the toolkit <svg viewBox="0 0 20 20" fill="none"
+                                    stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                                    stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M4 10h12M11 5l5 5-5 5" />
+                                </svg></a>
+                            <a class="btn btn--line" href="#features">See capabilities</a>
+                        </div>
+                        <p class="micro" data-hero="6">Local by default — only <code>optimize</code> talks to a
+                            provider.</p>
+                    </div>
 
-      <article class="card card--scan" data-card>
-        <div class="card-head">
-          <span class="card-num">04</span>
-          <span class="card-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><circle cx="12" cy="12" r="3"/></svg>
-          </span>
-        </div>
-        <h3>Scan</h3>
-        <p class="card-copy">Local repository inventory and tech detection. Names and manifests only — file contents never leave the machine.</p>
-        <div class="viz viz--chips" aria-hidden="true">
-          <span class="chip chip--tech">go</span><span class="chip chip--tech">typescript</span><span class="chip chip--tech">yaml</span><span class="chip chip--tech">docker</span>
-          <span class="viz-local"><span class="live-dot"></span> 0 bytes uploaded</span>
-        </div>
-        <code class="card-cmd">agentsmith prompt-linter scan .</code>
-      </article>
+                    <div class="terminal" id="terminal" data-hero="7">
+                        <div class="terminal-bar">
+                            <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+                            <span class="terminal-title">eve@agentsmith — zsh</span>
+                            <span class="terminal-live"><span class="live-dot" aria-hidden="true"></span>
+                                connected</span>
+                        </div>
+                        <div class="terminal-body">
+                            <div class="term-cmd">
+                                <span class="prompt" aria-hidden="true">❯</span>
+                                <code class="typed" id="typed"
+                                    data-command="npm i -g @agentsmith-dev/cli">npm i -g @agentsmith-dev/cli</code>
+                                <button class="copy-btn" type="button" data-copy="npm i -g @agentsmith-dev/cli"
+                                    aria-label="Copy install command">
+                                    <svg class="ico-copy" viewBox="0 0 16 16" fill="none" stroke="currentColor"
+                                        stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"
+                                        aria-hidden="true">
+                                        <rect x="5.5" y="5.5" width="8" height="8" rx="2" />
+                                        <path
+                                            d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5" />
+                                    </svg>
+                                    <svg class="ico-check" viewBox="0 0 16 16" fill="none" stroke="currentColor"
+                                        stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"
+                                        aria-hidden="true">
+                                        <path d="M3.5 8.5l3 3 6-7" />
+                                    </svg>
+                                    <span class="copy-label">Copy</span>
+                                </button>
+                            </div>
 
-      <article class="card card--eval" data-card>
-        <div class="card-head">
-          <span class="card-num">05</span>
-          <span class="card-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4.5H6.5A1.5 1.5 0 0 0 5 6v13.5A1.5 1.5 0 0 0 6.5 21H18a1.5 1.5 0 0 0 1.5-1.5V6A1.5 1.5 0 0 0 18 4.5h-2.5"/><rect x="9" y="3" width="6" height="3" rx="1.2"/><path d="M8.5 12l2.2 2.2 4.3-4.4"/></svg>
-          </span>
-        </div>
-        <h3>Evaluate</h3>
-        <p class="card-copy">Repeatable JSON cases and assertions. Failures exit <code>1</code>, so the CI you already have understands them.</p>
-        <div class="viz viz--eval" aria-hidden="true">
-          <div class="ring"><span>12<small>/12</small></span></div>
-          <div class="viz-checks">
-            <span><i class="ok">✓</i> has output format</span>
-            <span><i class="ok">✓</i> no contradictions</span>
-            <span><i class="ok">✓</i> within token cap</span>
-          </div>
-        </div>
-        <code class="card-cmd">… evaluate prompt.md --cases cases.json</code>
-      </article>
+                            <div class="term-log" aria-hidden="true">
+                                <p class="term-line" data-delay="0"><span class="ok">✓</span> added <b>1 package</b> in
+                                    1.4s</p>
+                                <p class="term-line term-cmdline" data-delay="1"><span class="prompt">❯</span> as
+                                    prompt-linter scan .</p>
+                                <p class="term-line term-out" data-delay="2"><span class="dim">files</span> 214 <span
+                                        class="sep">·</span> <span class="dim">langs</span> go, typescript, yaml</p>
+                                <p class="term-line term-cmdline" data-delay="3"><span class="prompt">❯</span> as
+                                    prompt-linter lint prompt.md</p>
+                                <p class="term-line term-out" data-delay="4"><span class="ok">✓</span> 0 errors <span
+                                        class="sep">·</span> 2 warnings <span class="sep">·</span> 1 info</p>
+                                <p class="term-line term-cmdline" data-delay="5"><span class="prompt">❯</span> as
+                                    prompt-linter compress prompt.md</p>
+                                <p class="term-line term-out" data-delay="6"><span class="ok">✓</span> 1,284 <span
+                                        class="sep">→</span> 886 tokens <span class="sep">·</span> −31%</p>
+                                <p class="term-line term-done" data-delay="7"><span class="prompt">❯</span> <span
+                                        class="cursor" aria-hidden="true"></span></p>
+                            </div>
+                            <p class="sr-only">Terminal demo: installs the CLI, scans the repository, and lints a prompt
+                                with zero errors.</p>
 
-      <article class="card card--machine" data-card>
-        <div class="card-head">
-          <span class="card-num">06</span>
-          <span class="card-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-5 6 5 6M16 6l5 6-5 6"/><path d="M13.5 5l-3 14"/></svg>
-          </span>
+                            <div class="term-status">
+                                <span class="live-dot" aria-hidden="true"></span>
+                                <span class="term-status-text">toolkit ready</span>
+                                <span class="term-status-meta">exit 0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <ul class="stats" data-hero="8">
+                    <li><span class="stat-num">05</span><span class="stat-label">capabilities</span></li>
+                    <li><span class="stat-num">03</span><span class="stat-label">os targets</span></li>
+                    <li><span class="stat-num">04</span><span class="stat-label">deterministic tools</span></li>
+                    <li><span class="stat-num">00</span><span class="stat-label">telemetry</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ══════════════ MARQUEE ══════════════ -->
+        <div class="marquee" aria-hidden="true">
+            <div class="marquee-track">
+                <span>lint</span><i>✳</i><span>optimize</span><i>✳</i><span>compress</span><i>✳</i><span>scan</span><i>✳</i><span>evaluate</span><i>✳</i><span>lint</span><i>✳</i><span>optimize</span><i>✳</i><span>compress</span><i>✳</i><span>scan</span><i>✳</i><span>evaluate</span><i>✳</i>
+            </div>
         </div>
-        <div class="card-machine-copy">
-          <h3>Machine-readable by design</h3>
-          <p class="card-copy">Every command emits a versioned envelope with <code>schema_version</code>. Exit codes are part of the contract — no parsing human text in agent loops.</p>
-        </div>
-        <div class="viz viz--json" aria-hidden="true">
-          <pre><code>{
+
+        <!-- ══════════════ FEATURES ══════════════ -->
+        <section class="features" id="features">
+            <div class="wrap">
+                <header class="sec-head">
+                    <p class="eyebrow"><span class="eyebrow-num">02</span> Capabilities</p>
+                    <h2>Five verbs. <em>One</em> agent.</h2>
+                    <p class="sec-lede">Each capability is independently invocable, scriptable and JSON-first. Compose
+                        them into a pipeline, or hand the keys to an agent and let it drive.</p>
+                </header>
+
+                <div class="bento">
+                    <article class="card card--lint" data-card>
+                        <div class="card-head">
+                            <span class="card-num">01</span>
+                            <span class="card-ico" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M6 3.5h8l4.5 4.5v12.5H6z" />
+                                    <path d="M14 3.5V8h4.5" />
+                                    <path d="M9 12.5h5M9 16h3" />
+                                </svg>
+                            </span>
+                        </div>
+                        <h3>Lint</h3>
+                        <p class="card-copy">Ambiguity, missing constraints, conflicting instructions — flagged with
+                            stable codes, not vibes. Same bytes in, same findings out.</p>
+                        <div class="viz viz--list" aria-hidden="true">
+                            <div class="viz-row"><span class="chip chip--err">ERR</span><span
+                                    class="viz-code">P001</span><span>conflicting constraints</span></div>
+                            <div class="viz-row"><span class="chip chip--warn">WARN</span><span
+                                    class="viz-code">P014</span><span>ambiguous scope</span></div>
+                            <div class="viz-row"><span class="chip chip--info">INFO</span><span
+                                    class="viz-code">P022</span><span>missing output format</span></div>
+                        </div>
+                        <code class="card-cmd">agentsmith prompt-linter lint prompt.md</code>
+                    </article>
+
+                    <article class="card card--opt" data-card>
+                        <div class="card-head">
+                            <span class="card-num">02</span>
+                            <span class="card-ico" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 3.5l1.8 4.9 4.9 1.8-4.9 1.8L12 16.9l-1.8-4.9L5.3 10.2l4.9-1.8z" />
+                                    <path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z" />
+                                </svg>
+                            </span>
+                        </div>
+                        <h3>Optimize</h3>
+                        <p class="card-copy">Point it at any OpenAI-compatible endpoint. Endpoint, model and key env are
+                            flags — no lock-in, no hidden defaults.</p>
+                        <div class="viz viz--diff" aria-hidden="true">
+                            <div class="viz-diff-row"><span class="viz-tag">before</span><span
+                                    class="viz-bar viz-bar--a"><i style="--w:100%"></i></span><span
+                                    class="viz-num">412</span></div>
+                            <div class="viz-diff-row"><span class="viz-tag">after</span><span
+                                    class="viz-bar viz-bar--b"><i style="--w:62%"></i></span><span
+                                    class="viz-num">256</span></div>
+                            <div class="viz-foot"><span>tokens</span><span class="viz-delta">−38%</span></div>
+                        </div>
+                        <code class="card-cmd">… optimize prompt.md --model gpt-4o-mini</code>
+                    </article>
+
+                    <article class="card card--compress" data-card>
+                        <div class="card-head">
+                            <span class="card-num">03</span>
+                            <span class="card-ico" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M4 9V5.5h4M20 9V5.5h-4M4 15v3.5h4M20 15v3.5h-4" />
+                                    <path d="M8 12h8" />
+                                </svg>
+                            </span>
+                        </div>
+                        <h3>Compress</h3>
+                        <p class="card-copy">Conservative whitespace and redundancy compression, with token estimates.
+                            Honest about what it does and doesn’t claim.</p>
+                        <div class="viz viz--meter" aria-hidden="true">
+                            <div class="viz-meter"><span></span></div>
+                            <div class="viz-foot"><span>semantic equivalence not claimed</span><span
+                                    class="viz-delta">−31%</span></div>
+                        </div>
+                        <code class="card-cmd">agentsmith prompt-linter compress prompt.md</code>
+                    </article>
+
+                    <article class="card card--scan" data-card>
+                        <div class="card-head">
+                            <span class="card-num">04</span>
+                            <span class="card-ico" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path
+                                        d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16" />
+                                    <circle cx="12" cy="12" r="3" />
+                                </svg>
+                            </span>
+                        </div>
+                        <h3>Scan</h3>
+                        <p class="card-copy">Local repository inventory and tech detection. Names and manifests only —
+                            file contents never leave the machine.</p>
+                        <div class="viz viz--chips" aria-hidden="true">
+                            <span class="chip chip--tech">go</span><span class="chip chip--tech">typescript</span><span
+                                class="chip chip--tech">yaml</span><span class="chip chip--tech">docker</span>
+                            <span class="viz-local"><span class="live-dot"></span> 0 bytes uploaded</span>
+                        </div>
+                        <code class="card-cmd">agentsmith prompt-linter scan .</code>
+                    </article>
+
+                    <article class="card card--eval" data-card>
+                        <div class="card-head">
+                            <span class="card-num">05</span>
+                            <span class="card-ico" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path
+                                        d="M9 4.5H6.5A1.5 1.5 0 0 0 5 6v13.5A1.5 1.5 0 0 0 6.5 21H18a1.5 1.5 0 0 0 1.5-1.5V6A1.5 1.5 0 0 0 18 4.5h-2.5" />
+                                    <rect x="9" y="3" width="6" height="3" rx="1.2" />
+                                    <path d="M8.5 12l2.2 2.2 4.3-4.4" />
+                                </svg>
+                            </span>
+                        </div>
+                        <h3>Evaluate</h3>
+                        <p class="card-copy">Repeatable JSON cases and assertions. Failures exit <code>1</code>, so the
+                            CI you already have understands them.</p>
+                        <div class="viz viz--eval" aria-hidden="true">
+                            <div class="ring"><span>12<small>/12</small></span></div>
+                            <div class="viz-checks">
+                                <span><i class="ok">✓</i> has output format</span>
+                                <span><i class="ok">✓</i> no contradictions</span>
+                                <span><i class="ok">✓</i> within token cap</span>
+                            </div>
+                        </div>
+                        <code class="card-cmd">… evaluate prompt.md --cases cases.json</code>
+                    </article>
+
+                    <article class="card card--machine" data-card>
+                        <div class="card-head">
+                            <span class="card-num">06</span>
+                            <span class="card-ico" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M8 6l-5 6 5 6M16 6l5 6-5 6" />
+                                    <path d="M13.5 5l-3 14" />
+                                </svg>
+                            </span>
+                        </div>
+                        <div class="card-machine-copy">
+                            <h3>Machine-readable by design</h3>
+                            <p class="card-copy">Every command emits a versioned envelope with
+                                <code>schema_version</code>. Exit codes are part of the contract — no parsing human text
+                                in agent loops.</p>
+                        </div>
+                        <div class="viz viz--json" aria-hidden="true">
+                            <pre><code>{
   <span class="k">"schema_version"</span>: <span class="s">"1"</span>,
   <span class="k">"summary"</span>: { <span class="k">"errors"</span>: <span class="n">0</span>, <span class="k">"warnings"</span>: <span class="n">2</span> },
   <span class="k">"findings"</span>: [ … ]
 }</code></pre>
-          <div class="exit-codes">
-            <span><b>0</b> ok</span><span><b>1</b> findings</span><span><b>2</b> failure</span>
-          </div>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
+                            <div class="exit-codes">
+                                <span><b>0</b> ok</span><span><b>1</b> findings</span><span><b>2</b> failure</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
 
-<!-- ══════════════ WORKFLOW ══════════════ -->
-<section class="workflow" id="workflow">
-  <div class="wrap">
-    <header class="sec-head sec-head--split">
-      <div>
-        <p class="eyebrow"><span class="eyebrow-num">03</span> Workflow</p>
-        <h2>Three moves. <em>Then</em> it’s the agent’s turn.</h2>
-      </div>
-      <p class="sec-lede">Every capability is a plain command with a stable contract. Install it once, point it at a repo, and let the pipeline run inside your agent loop.</p>
-    </header>
+        <!-- ══════════════ WORKFLOW ══════════════ -->
+        <section class="workflow" id="workflow">
+            <div class="wrap">
+                <header class="sec-head sec-head--split">
+                    <div>
+                        <p class="eyebrow"><span class="eyebrow-num">03</span> Workflow</p>
+                        <h2>Three moves. <em>Then</em> it’s the agent’s turn.</h2>
+                    </div>
+                    <p class="sec-lede">Every capability is a plain command with a stable contract. Install it once,
+                        point it at a repo, and let the pipeline run inside your agent loop.</p>
+                </header>
 
-    <div class="flow">
-      <ol class="flow-steps">
-        <li>
-          <span class="flow-num">01</span>
-          <div>
-            <h3>Install the binary</h3>
-            <p>Prebuilt for macOS, Linux and Windows. The npm wrapper drops <code>agentsmith</code> on your PATH; a source build produces <code>as</code>.</p>
-          </div>
-        </li>
-        <li>
-          <span class="flow-num">02</span>
-          <div>
-            <h3>Point it at the work</h3>
-            <p>A file, a directory, or <code>--stdin</code>. Compose the five verbs with pipes — each one reads text, writes text or JSON.</p>
-          </div>
-        </li>
-        <li>
-          <span class="flow-num">03</span>
-          <div>
-            <h3>Hand the JSON to the agent</h3>
-            <p>Versioned envelopes and meaningful exit codes. No scraping stdout, no guessing whether a run passed.</p>
-          </div>
-        </li>
-      </ol>
+                <div class="flow">
+                    <ol class="flow-steps">
+                        <li>
+                            <span class="flow-num">01</span>
+                            <div>
+                                <h3>Install the binary</h3>
+                                <p>Prebuilt for macOS, Linux and Windows. The npm wrapper drops <code>agentsmith</code>
+                                    on your PATH; a source build produces <code>as</code>.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="flow-num">02</span>
+                            <div>
+                                <h3>Point it at the work</h3>
+                                <p>A file, a directory, or <code>--stdin</code>. Compose the five verbs with pipes —
+                                    each one reads text, writes text or JSON.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="flow-num">03</span>
+                            <div>
+                                <h3>Hand the JSON to the agent</h3>
+                                <p>Versioned envelopes and meaningful exit codes. No scraping stdout, no guessing
+                                    whether a run passed.</p>
+                            </div>
+                        </li>
+                    </ol>
 
-      <div class="flow-code">
-        <div class="code-bar">
-          <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="code-title">pipeline.sh</span>
-          <button class="copy-btn copy-btn--dark" type="button" data-copy="agentsmith prompt-linter scan . --format json | jq '.languages'" aria-label="Copy the pipeline command">
-            <svg class="ico-copy" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="2"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg>
-            <svg class="ico-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>
-            <span class="copy-label">Copy</span>
-          </button>
-        </div>
-        <pre class="code-body"><code><span class="c"># what is in this repo?</span>
+                    <div class="flow-code">
+                        <div class="code-bar">
+                            <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+                            <span class="code-title">pipeline.sh</span>
+                            <button class="copy-btn copy-btn--dark" type="button"
+                                data-copy="agentsmith prompt-linter scan . --format json | jq '.languages'"
+                                aria-label="Copy the pipeline command">
+                                <svg class="ico-copy" viewBox="0 0 16 16" fill="none" stroke="currentColor"
+                                    stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"
+                                    aria-hidden="true">
+                                    <rect x="5.5" y="5.5" width="8" height="8" rx="2" />
+                                    <path
+                                        d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5" />
+                                </svg>
+                                <svg class="ico-check" viewBox="0 0 16 16" fill="none" stroke="currentColor"
+                                    stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"
+                                    aria-hidden="true">
+                                    <path d="M3.5 8.5l3 3 6-7" />
+                                </svg>
+                                <span class="copy-label">Copy</span>
+                            </button>
+                        </div>
+                        <pre class="code-body"><code><span class="c"># what is in this repo?</span>
 agentsmith prompt-linter scan . \
   --format json | jq <span class="s">'.languages'</span>
 
@@ -334,115 +446,129 @@ agentsmith prompt-linter evaluate prompt.md \
   --cases examples/evaluation/cases.json
 
 <span class="ok">✓</span> 12/12 passed <span class="c">· exit 0</span></code></pre>
-      </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════════ CLI REFERENCE ══════════════ -->
+        <section class="cli" id="cli">
+            <div class="wrap">
+                <header class="sec-head">
+                    <p class="eyebrow"><span class="eyebrow-num">04</span> Reference</p>
+                    <h2>Small surface. <em>Sharp</em> edges.</h2>
+                </header>
+
+                <div class="cli-table" role="table" aria-label="Command reference">
+                    <div class="cli-row cli-row--head" role="row">
+                        <span role="columnheader">Command</span>
+                        <span role="columnheader">Does</span>
+                        <span role="columnheader">Output</span>
+                    </div>
+                    <div class="cli-row" role="row">
+                        <code role="cell">prompt-linter lint &lt;file&gt;</code>
+                        <span role="cell">Deterministic prompt diagnostics</span>
+                        <span role="cell" class="mono">text · json</span>
+                    </div>
+                    <div class="cli-row" role="row">
+                        <code role="cell">prompt-linter optimize &lt;file&gt;</code>
+                        <span role="cell">Rewrite via OpenAI-compatible endpoint</span>
+                        <span role="cell" class="mono">text · json</span>
+                    </div>
+                    <div class="cli-row" role="row">
+                        <code role="cell">prompt-linter compress &lt;file&gt;</code>
+                        <span role="cell">Conservative compression + token estimate</span>
+                        <span role="cell" class="mono">text · json</span>
+                    </div>
+                    <div class="cli-row" role="row">
+                        <code role="cell">prompt-linter scan &lt;dir&gt;</code>
+                        <span role="cell">Local inventory and tech detection</span>
+                        <span role="cell" class="mono">text · json</span>
+                    </div>
+                    <div class="cli-row" role="row">
+                        <code role="cell">prompt-linter evaluate &lt;file&gt;</code>
+                        <span role="cell">Assertions from a JSON case file</span>
+                        <span role="cell" class="mono">text · json</span>
+                    </div>
+                </div>
+                <p class="cli-note mono">All commands accept <code>--stdin</code> where applicable. Errors go to stderr.
+                </p>
+            </div>
+        </section>
+
+        <!-- ══════════════ CTA ══════════════ -->
+        <section class="cta" id="docs">
+            <div class="wrap">
+                <div class="cta-card">
+                    <p class="eyebrow"><span class="eyebrow-num">05</span> Get started</p>
+                    <h2>Point your agent <em>at it.</em></h2>
+                    <p class="cta-lede">One command to install. Five verbs to run. Zero configuration to start.</p>
+                    <div class="cta-install">
+                        <code>npm i -g @agentsmith-dev/cli</code>
+                        <button class="copy-btn copy-btn--light" type="button" data-copy="npm i -g @agentsmith-dev/cli"
+                            aria-label="Copy install command">
+                            <svg class="ico-copy" viewBox="0 0 16 16" fill="none" stroke="currentColor"
+                                stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="5.5" y="5.5" width="8" height="8" rx="2" />
+                                <path
+                                    d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5" />
+                            </svg>
+                            <svg class="ico-check" viewBox="0 0 16 16" fill="none" stroke="currentColor"
+                                stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M3.5 8.5l3 3 6-7" />
+                            </svg>
+                            <span class="copy-label">Copy</span>
+                        </button>
+                    </div>
+                    <div class="cta-links">
+                        <a class="btn btn--ink" href="https://www.npmjs.com/package/@agentsmith-dev/cli" target="_blank"
+                            rel="noopener">View on npm <span aria-hidden="true">↗</span></a>
+                        <a class="btn btn--line" href="#cli">Browse the CLI reference</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ══════════════ FOOTER ══════════════ -->
+    <footer class="footer">
+        <div class="wrap">
+            <div class="footer-top">
+                <a class="brand" href="#top" aria-label="AgentSmith, back to top">
+                    <span class="brand-mark" aria-hidden="true">
+                        <svg viewBox="0 0 32 32" fill="none">
+                            <rect x="1" y="1" width="30" height="30" rx="9.5" fill="currentColor" />
+                            <rect x="7.4" y="13.2" width="6.8" height="5.2" rx="2.6" fill="#8DF3FF"
+                                transform="rotate(-9 10.8 15.8)" />
+                            <rect x="17.8" y="13.2" width="6.8" height="5.2" rx="2.6" fill="#8DF3FF"
+                                transform="rotate(9 21.2 15.8)" />
+                        </svg>
+                    </span>
+                    <span class="brand-word">Agent<em>Smith</em></span>
+                </a>
+                <nav class="footer-links" aria-label="Footer">
+                    <a href="#features">Features</a>
+                    <a href="#workflow">Workflow</a>
+                    <a href="#cli">CLI</a>
+                    <a href="https://www.npmjs.com/package/@agentsmith-dev/cli" target="_blank" rel="noopener">npm ↗</a>
+                    <a href="https://github.com" target="_blank" rel="noopener">GitHub ↗</a>
+                </nav>
+            </div>
+            <p class="footer-word" aria-hidden="true">AGENTSMITH</p>
+            <div class="footer-bottom">
+                <p class="mono">© 2026 AgentSmith · MIT</p>
+                <p class="mono">Tools execute. Agents orchestrate.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">
+        <span class="toast-dot" aria-hidden="true"></span>
+        <span class="toast-text">Copied</span>
     </div>
-  </div>
-</section>
 
-<!-- ══════════════ CLI REFERENCE ══════════════ -->
-<section class="cli" id="cli">
-  <div class="wrap">
-    <header class="sec-head">
-      <p class="eyebrow"><span class="eyebrow-num">04</span> Reference</p>
-      <h2>Small surface. <em>Sharp</em> edges.</h2>
-    </header>
-
-    <div class="cli-table" role="table" aria-label="Command reference">
-      <div class="cli-row cli-row--head" role="row">
-        <span role="columnheader">Command</span>
-        <span role="columnheader">Does</span>
-        <span role="columnheader">Output</span>
-      </div>
-      <div class="cli-row" role="row">
-        <code role="cell">prompt-linter lint &lt;file&gt;</code>
-        <span role="cell">Deterministic prompt diagnostics</span>
-        <span role="cell" class="mono">text · json</span>
-      </div>
-      <div class="cli-row" role="row">
-        <code role="cell">prompt-linter optimize &lt;file&gt;</code>
-        <span role="cell">Rewrite via OpenAI-compatible endpoint</span>
-        <span role="cell" class="mono">text · json</span>
-      </div>
-      <div class="cli-row" role="row">
-        <code role="cell">prompt-linter compress &lt;file&gt;</code>
-        <span role="cell">Conservative compression + token estimate</span>
-        <span role="cell" class="mono">text · json</span>
-      </div>
-      <div class="cli-row" role="row">
-        <code role="cell">prompt-linter scan &lt;dir&gt;</code>
-        <span role="cell">Local inventory and tech detection</span>
-        <span role="cell" class="mono">text · json</span>
-      </div>
-      <div class="cli-row" role="row">
-        <code role="cell">prompt-linter evaluate &lt;file&gt;</code>
-        <span role="cell">Assertions from a JSON case file</span>
-        <span role="cell" class="mono">text · json</span>
-      </div>
-    </div>
-    <p class="cli-note mono">All commands accept <code>--stdin</code> where applicable. Errors go to stderr.</p>
-  </div>
-</section>
-
-<!-- ══════════════ CTA ══════════════ -->
-<section class="cta" id="docs">
-  <div class="wrap">
-    <div class="cta-card">
-      <p class="eyebrow"><span class="eyebrow-num">05</span> Get started</p>
-      <h2>Point your agent <em>at it.</em></h2>
-      <p class="cta-lede">One command to install. Five verbs to run. Zero configuration to start.</p>
-      <div class="cta-install">
-        <code>npm i -g @agentsmith-dev/cli</code>
-        <button class="copy-btn copy-btn--light" type="button" data-copy="npm i -g @agentsmith-dev/cli" aria-label="Copy install command">
-          <svg class="ico-copy" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="2"/><path d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/></svg>
-          <svg class="ico-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>
-          <span class="copy-label">Copy</span>
-        </button>
-      </div>
-      <div class="cta-links">
-        <a class="btn btn--ink" href="https://www.npmjs.com/package/@agentsmith-dev/cli" target="_blank" rel="noopener">View on npm <span aria-hidden="true">↗</span></a>
-        <a class="btn btn--line" href="#cli">Browse the CLI reference</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-</main>
-
-<!-- ══════════════ FOOTER ══════════════ -->
-<footer class="footer">
-  <div class="wrap">
-    <div class="footer-top">
-      <a class="brand" href="#top" aria-label="AgentSmith, back to top">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 32 32" fill="none">
-            <rect x="1" y="1" width="30" height="30" rx="9.5" fill="currentColor"/>
-            <rect x="7.4" y="13.2" width="6.8" height="5.2" rx="2.6" fill="#8DF3FF" transform="rotate(-9 10.8 15.8)"/>
-            <rect x="17.8" y="13.2" width="6.8" height="5.2" rx="2.6" fill="#8DF3FF" transform="rotate(9 21.2 15.8)"/>
-          </svg>
-        </span>
-        <span class="brand-word">Agent<em>Smith</em></span>
-      </a>
-      <nav class="footer-links" aria-label="Footer">
-        <a href="#features">Features</a>
-        <a href="#workflow">Workflow</a>
-        <a href="#cli">CLI</a>
-        <a href="https://www.npmjs.com/package/@agentsmith-dev/cli" target="_blank" rel="noopener">npm ↗</a>
-        <a href="https://github.com" target="_blank" rel="noopener">GitHub ↗</a>
-      </nav>
-    </div>
-    <p class="footer-word" aria-hidden="true">AGENTSMITH</p>
-    <div class="footer-bottom">
-      <p class="mono">© 2026 AgentSmith · MIT</p>
-      <p class="mono">Tools execute. Agents orchestrate.</p>
-    </div>
-  </div>
-</footer>
-
-<div class="toast" id="toast" role="status" aria-live="polite">
-  <span class="toast-dot" aria-hidden="true"></span>
-  <span class="toast-text">Copied</span>
-</div>
-
-<script type="module" src="./app.js"></script>
+    <script type="module" src="./app.js"></script>
 </body>
+
 </html>
