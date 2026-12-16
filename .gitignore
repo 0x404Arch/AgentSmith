@@ -1,0 +1,10 @@
+bin/
+dist/
+*.out
+*.test
+.env
+.DS_Store
+as
+adapters/npm/vendor/
+adapters/npm/node_modules/
+adapters/npm/*.tgz
