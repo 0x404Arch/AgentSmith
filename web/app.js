@@ -1,6 +1,6 @@
 /* ============================================================
    AgentSmith — page behaviour
-   Motion (Framer Motion, vanilla) + hand-rolled bits.
+   Motion (Framer Motion, vanilla) + hand-rolled bits
    ============================================================ */
 
 import { createScene } from "./scene.js";
