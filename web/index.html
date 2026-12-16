@@ -83,15 +83,13 @@
 <!-- ══════════════ HERO ══════════════ -->
 <section class="hero" id="top">
   <div class="wrap">
-    <div class="hero-head">
-      <div class="hero-head-main">
+    <div class="hero-grid">
+      <div class="hero-copy">
         <p class="eyebrow" data-hero="1"><span class="pulse-dot" aria-hidden="true"></span> Agent-first developer toolkit <span class="eyebrow-sep">/</span> v0.1.0</p>
         <h1 class="hero-title">
           <span class="line" data-hero="2"><span>Tools execute.</span></span>
           <span class="line" data-hero="3"><span class="serif">Agents</span> <span>orchestrate.</span></span>
         </h1>
-      </div>
-      <div class="hero-side">
         <p class="lede" data-hero="4">One binary, five capabilities — <strong>lint</strong>, <strong>optimize</strong>, <strong>compress</strong>, <strong>scan</strong>, <strong>evaluate</strong>. Deterministic where it matters. JSON where agents need it.</p>
         <div class="hero-actions" data-hero="5">
           <a class="btn btn--ink" href="#cli">Run the toolkit <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
@@ -99,76 +97,8 @@
         </div>
         <p class="micro" data-hero="6">Local by default — only <code>optimize</code> talks to a provider.</p>
       </div>
-    </div>
 
-    <div class="scene-bar" data-hero="7">
-      <p class="mono">Fig. 01 — the handoff</p>
-      <p class="mono scene-bar-right"><span class="live-dot" aria-hidden="true"></span> live · webgl raymarch</p>
-    </div>
-
-    <div class="scene" data-hero="8">
-      <div class="stage" id="stage">
-        <canvas id="gl" aria-hidden="true"></canvas>
-        <div class="stage-grid" aria-hidden="true"></div>
-        <div class="stage-glow stage-glow--eve" aria-hidden="true"></div>
-        <div class="stage-glow stage-glow--smith" aria-hidden="true"></div>
-        <svg class="stage-fallback stage-fallback--smith" viewBox="0 0 240 340" aria-hidden="true">
-          <ellipse cx="120" cy="332" rx="66" ry="7" fill="#3a3020" opacity=".14"/>
-          <path d="M95 206 L90 326 L112 326 L114 214 Z" fill="#15161c"/>
-          <path d="M127 206 L128 214 L132 326 L154 326 L146 206 Z" fill="#15161c"/>
-          <rect x="84" y="321" width="34" height="13" rx="6" fill="#0d0e13"/>
-          <rect x="126" y="321" width="36" height="13" rx="6" fill="#0d0e13"/>
-          <path d="M77 110 Q74 88 95 82 L105 78 L135 78 L145 82 Q166 88 163 110 L159 212 L81 212 Z" fill="#15161c"/>
-          <path d="M104 79 L120 108 L136 79 L128 77 L112 77 Z" fill="#f2ede2"/>
-          <path d="M105 80 L96 100 L104 118 L111 100 Z" fill="#20222b"/>
-          <path d="M135 80 L144 100 L136 118 L129 100 Z" fill="#20222b"/>
-          <path d="M113 91 L127 91 L130 123 L120 141 L110 123 Z" fill="#8e2029"/>
-          <path d="M114 84 L126 84 L125 93 L115 93 Z" fill="#721820"/>
-          <path d="M82 102 L71 178 Q70 188 78 189 Q85 190 87 179 L97 118 Z" fill="#15161c"/>
-          <rect x="73" y="180" width="13" height="10" rx="3" fill="#f2ede2"/>
-          <ellipse cx="79" cy="196" rx="9" ry="11" fill="#e6bfa8"/>
-          <path d="M151 96 L191 86 L197 99 L159 117 Z" fill="#15161c"/>
-          <rect x="191" y="85" width="11" height="15" rx="3" fill="#f2ede2" transform="rotate(-12 196 92)"/>
-          <ellipse cx="208" cy="92" rx="10" ry="7" fill="#e6bfa8" transform="rotate(-10 208 92)"/>
-          <path d="M214 87 L232 84 L233 89 L215 93 Z" fill="#e6bfa8"/>
-          <rect x="113" y="66" width="14" height="16" fill="#e6bfa8"/>
-          <ellipse cx="120" cy="53" rx="20" ry="23" fill="#e6bfa8"/>
-          <path d="M99 53 Q96 24 120 24 Q145 24 141 54 Q136 38 120 38 Q104 38 99 53 Z" fill="#1a1719"/>
-          <rect x="100" y="46" width="17" height="12" rx="3.5" fill="#0b0c11"/>
-          <rect x="123" y="46" width="17" height="12" rx="3.5" fill="#0b0c11"/>
-          <rect x="116" y="49" width="8" height="3" fill="#0b0c11"/>
-          <ellipse cx="99" cy="57" rx="4" ry="6" fill="#e6bfa8"/>
-          <ellipse cx="141" cy="57" rx="4" ry="6" fill="#e6bfa8"/>
-        </svg>
-
-        <svg class="stage-fallback" viewBox="0 0 400 300" aria-hidden="true">
-          <defs>
-            <radialGradient id="fbGlow" cx="50%" cy="50%" r="50%">
-              <stop offset="0" stop-color="#7FF0FF" stop-opacity=".9"/>
-              <stop offset="1" stop-color="#7FF0FF" stop-opacity="0"/>
-            </radialGradient>
-          </defs>
-          <ellipse cx="290" cy="120" rx="90" ry="70" fill="url(#fbGlow)" opacity=".55"/>
-          <ellipse cx="290" cy="115" rx="52" ry="58" fill="#f7f4ec"/>
-          <ellipse cx="290" cy="96" rx="50" ry="34" fill="#f7f4ec"/>
-          <ellipse cx="290" cy="98" rx="36" ry="24" fill="#0b0d11"/>
-          <ellipse cx="279" cy="100" rx="8" ry="4.5" fill="#8DF3FF" transform="rotate(-8 279 100)"/>
-          <ellipse cx="301" cy="100" rx="8" ry="4.5" fill="#8DF3FF" transform="rotate(8 301 100)"/>
-        </svg>
-
-        <figure class="tag tag--smith">
-          <span class="tag-dot" aria-hidden="true"></span>
-          <span class="tag-name">AgentSmith</span>
-          <span class="tag-role">orchestrator</span>
-        </figure>
-        <figure class="tag tag--eve">
-          <span class="tag-dot" aria-hidden="true"></span>
-          <span class="tag-name">EVE</span>
-          <span class="tag-role">executor</span>
-        </figure>
-      </div>
-
-      <div class="terminal" id="terminal">
+      <div class="terminal" id="terminal" data-hero="7">
         <div class="terminal-bar">
           <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
           <span class="terminal-title">eve@agentsmith — zsh</span>
@@ -198,15 +128,15 @@
           <p class="sr-only">Terminal demo: installs the CLI, scans the repository, and lints a prompt with zero errors.</p>
 
           <div class="term-status">
-            <span class="eve-face" aria-hidden="true"><i></i><i></i></span>
-            <span class="term-status-text">eve is working</span>
+            <span class="live-dot" aria-hidden="true"></span>
+            <span class="term-status-text">toolkit ready</span>
             <span class="term-status-meta">exit 0</span>
           </div>
         </div>
       </div>
     </div>
 
-    <ul class="stats" data-hero="9">
+    <ul class="stats" data-hero="8">
       <li><span class="stat-num">05</span><span class="stat-label">capabilities</span></li>
       <li><span class="stat-num">03</span><span class="stat-label">os targets</span></li>
       <li><span class="stat-num">04</span><span class="stat-label">deterministic tools</span></li>

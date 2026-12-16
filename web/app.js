@@ -3,8 +3,6 @@
    Motion (Framer Motion, vanilla) + hand-rolled bits
    ============================================================ */
 
-import { createScene } from "./scene.js";
-
 const root = document.documentElement;
 root.classList.remove("no-js");
 root.classList.add("js");
@@ -118,58 +116,6 @@ function onScroll() {
 window.addEventListener("scroll", onScroll, { passive: true });
 onScroll();
 
-/* ───────────── stage / webgl ───────────── */
-
-const stage = $("#stage");
-const canvas = $("#gl");
-let scene = null;
-
-if (canvas) {
-  try {
-    scene = createScene(canvas);
-  } catch (err) {
-    console.warn("[agentsmith] scene failed:", err);
-    scene = null;
-  }
-  if (!scene && stage) stage.classList.add("no-gl");
-}
-
-if (scene && stage && !reduced) {
-  let frame = 0;
-  stage.addEventListener(
-    "pointermove",
-    (e) => {
-      frame = requestAnimationFrame(() => {
-        const r = stage.getBoundingClientRect();
-        scene.setPointer(
-          ((e.clientX - r.left) / r.width) * 2 - 1,
-          ((e.clientY - r.top) / r.height) * 2 - 1,
-        );
-      });
-    },
-    { passive: true },
-  );
-  stage.addEventListener("pointerleave", () => scene.setPointer(0, 0));
-}
-
-/* light cursor parallax on tags */
-if (stage && !reduced) {
-  const tags = $$(".tag", stage);
-  stage.addEventListener(
-    "pointermove",
-    (e) => {
-      const r = stage.getBoundingClientRect();
-      const nx = (e.clientX - r.left) / r.width - 0.5;
-      const ny = (e.clientY - r.top) / r.height - 0.5;
-      for (const tag of tags) {
-        tag.style.setProperty("--tx", (nx * 8).toFixed(1) + "px");
-        tag.style.setProperty("--ty", (ny * 6).toFixed(1) + "px");
-      }
-    },
-    { passive: true },
-  );
-}
-
 /* ───────────── terminal typing ───────────── */
 
 const typedEl = $("#typed");
@@ -237,7 +183,7 @@ if (animate && !reduced) {
   heroBits.forEach((el, i) => {
     animate(
       el,
-      { opacity: [0, 1], y: [el.classList.contains("scene") ? 34 : 18, 0] },
+      { opacity: [0, 1], y: [18, 0] },
       { duration: 1.05, delay: 0.08 + i * 0.075, ease: EASE },
     );
   });
