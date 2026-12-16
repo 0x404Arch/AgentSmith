@@ -1,10 +1,28 @@
-bin/
-dist/
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# macOS
+.DS_Store
+
+# Go build artifacts
 *.out
 *.test
-.env
-.DS_Store
-as
-adapters/npm/vendor/
-adapters/npm/node_modules/
-adapters/npm/*.tgz
+*.prof
+coverage.out
+
+# Root Go executable
+/as
+
+# Generated build output
+/dist/
+
+# npm dependencies
+/adapters/npm/node_modules/
+
+# npm package archives
+/adapters/npm/*.tgz
+
+# Go Binaries
+adapters/npm/vendor
